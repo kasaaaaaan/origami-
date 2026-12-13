@@ -184,6 +184,38 @@ details.adultbox summary{font-size:16px;color:var(--adult);cursor:pointer}
 .em[aria-pressed="true"]{border-color:var(--accent)}
 label.f{display:block;font-size:15px;margin:14px 0 6px}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:16px;white-space:nowrap}
+
+/* よこがめん(横向き):はみださないように 2れつに ならべる */
+@media (orientation:landscape) and (max-height:820px){
+  main{max-width:960px;padding-bottom:84px}
+  nav.tabs button{padding:4px 4px 6px;font-size:12px}
+  nav.tabs button span{font-size:26px;line-height:1.1}
+  .paper.xl{width:min(260px,calc(100vh - 250px),64vw);width:min(260px,calc(100dvh - 250px),64vw);height:min(260px,calc(100vh - 250px),64vw);height:min(260px,calc(100dvh - 250px),64vw);font-size:min(120px,calc((100vh - 250px)*.46));font-size:min(120px,calc((100dvh - 250px)*.46))}
+  main.t-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top top" "hero badge" "hero play" "hero sub";column-gap:28px;align-content:start;align-items:center}
+  main.t-home>.top,main.t-home>.adultbar,main.t-home>.note{grid-column:1/-1}
+  main.t-home>.top{grid-area:top}
+  main.t-home>.daybadge{grid-area:badge;align-self:end;margin:0}
+  main.t-home>.hero{grid-area:hero;padding:0;gap:8px}
+  main.t-home>.bigplay{grid-area:play;margin:0}
+  main.t-home>.sub{grid-area:sub;align-self:start}
+  .hero .nm{font-size:30px}
+  .doneimg{max-height:calc(100vh - 220px);max-height:calc(100dvh - 220px)}
+  .models{grid-template-columns:repeat(4,1fr)}
+  .stamps{grid-template-columns:repeat(10,1fr)}
+  .play{max-width:none;min-height:100vh;min-height:100dvh;padding:10px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;grid-template-areas:"stage top" "stage text" "stage dots" "stage ctrl";column-gap:24px}
+  .play>.ptop{grid-area:top}
+  .play>.stage{grid-area:stage;margin:0;align-self:center;width:min(calc(100vh - 20px),52vw);width:min(calc(100dvh - 20px),52vw);max-width:none}
+  .play>.ptext{grid-area:text;align-self:center;margin:6px 0}
+  .play>.dots{grid-area:dots;margin-bottom:8px}
+  .play>.pctrl{grid-area:ctrl;margin:0;padding:0 0 8px}
+  .play>.block{grid-column:1/-1;margin-top:16px}
+  .stage video{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .cam{flex-direction:row;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+  .cam video{flex:1;min-width:0;height:100vh;height:100dvh;max-height:none}
+  .cam .msg{position:absolute;left:0;right:120px;top:40%}
+  .cam .bar{flex-direction:column;width:auto;height:100vh;height:100dvh;max-width:none;padding:18px 16px}
+  .celebrate h1{font-size:34px;margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -451,11 +483,11 @@ function render(){
   const app=$("#app");
   if(S.view==="play"){app.innerHTML=viewPlay();plMount();return}
   if(S.view==="record"){app.innerHTML=viewRecord();return}
-  app.innerHTML=`<main>${topBar()}${S.tab==="home"?viewHome():S.tab==="stamps"?viewStamps():viewZukan()}</main>`;
+  app.innerHTML=`<main class="t-${S.tab}">${topBar()}${S.tab==="home"?viewHome():S.tab==="stamps"?viewStamps():viewZukan()}</main>`;
 }
 function topBar(){
   const d=new Date();
-  return `<div class="top"><span class="date">${d.getMonth()+1}がつ${d.getDate()}にち <small style="opacity:.5">v6</small></span>
+  return `<div class="top"><span class="date">${d.getMonth()+1}がつ${d.getDate()}にち <small style="opacity:.5">v7</small></span>
     <button class="adultbtn ${S.adult?"on":""}" id="adultBtn"><span class="fill"></span><span style="position:relative">${S.adult?"🔓 おとな":"🔒 おとな"}</span></button></div>
     ${S.adult?`<div class="adultbar"><span>おとなモード:どうがの とうろく・さくひん ついか・けす</span><button class="btn" style="padding:6px 12px;font-size:13px" data-act="adultoff">おわる</button></div>`:""}
     ${S.unavailable?`<p class="note">この ブラウザでは きろくを ほぞんできません。Chrome で ひらいてください。</p>`:""}`;
